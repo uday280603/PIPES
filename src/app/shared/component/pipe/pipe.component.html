@@ -1,0 +1,44 @@
+<mat-form-field appearance="outline">
+  <mat-label>Select To Search By</mat-label>
+
+  <mat-select [(value)]="searchType">
+    <mat-option value="name">Name</mat-option>
+    <mat-option value="country">Country</mat-option>
+  </mat-select>
+</mat-form-field>
+
+<p class="alert alert-success">Search Player By {{searchType | titlecase}} </p>
+<input type="text" class="form-control" [(ngModel)]="searchPlayer" />
+<div class="card mt-5">
+  <div class="card-body">
+    <div class="table-responsive">
+      <table class="table table-bordered">
+        <thead>
+          <tr>
+            <th>Sr No</th>
+            <th>Name</th>
+            <th>Country</th>
+            <th>Odi Runs</th>
+            <th>Test Runs</th>
+            <th>Year Debut</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr
+            *ngFor="
+              let crci of cricketerArr | filterPlayer: searchPlayer : searchType;
+              let i = index
+            "
+          >
+            <td>{{ i + 1 }}</td>
+            <td>{{ crci.name }}</td>
+            <td>{{ crci.country }}</td>
+            <td>{{ crci.odiRuns }}</td>
+            <td>{{ crci.testRuns }}</td>
+            <td>{{ crci.debutYear }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
